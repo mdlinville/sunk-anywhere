@@ -218,7 +218,7 @@ The values files in `helm-values/` already include this on every component. GKE 
 
 ## Step 5: Deploy the SUNK Operator
 
-The SUNK operator chart manages the compute pod lifecycle, the syncer (bidirectional Slurm/K8s state sync), and the pod scheduler. The values file at `helm-values/sunk-values.yaml` is pre-configured for GKE with these adaptations:
+The SUNK operator chart manages the compute pod lifecycle, the syncer (bidirectional Slurm/K8s state sync), and the pod scheduler. The GKE values file, `helm-values/gke/sunk-values.yaml`, layers on top of the base file `helm-values/base/sunk-values.yaml` with these adaptations:
 
 - **NVIDIA device plugin disabled**: GKE provides its own. The SUNK device plugin is a CoreWeave fork with custom resource naming that conflicts.
 - **Resource requests reduced**: The defaults (8 CPU / 32 GiB) are sized for CoreWeave production nodes and will not fit on e2-standard-4.
@@ -229,7 +229,8 @@ Deploy:
 
 ```bash
 helm upgrade --install sunk coreweave/sunk \
-  -f helm-values/sunk-values.yaml -n sunk
+  -f helm-values/base/sunk-values.yaml \
+  -f helm-values/gke/sunk-values.yaml -n sunk
 ```
 
 ---
@@ -238,7 +239,7 @@ helm upgrade --install sunk coreweave/sunk \
 
 This is the most complex step. The Slurm chart deploys the controller, accounting database, REST API, login node, compute nodes, and supporting components.
 
-The values file at `helm-values/slurm-values.yaml` contains all the GKE-specific adaptations. Before deploying, review and customize:
+The GKE values file, `helm-values/gke/slurm-values.yaml`, contains all the GKE-specific adaptations and layers on top of `helm-values/base/slurm-values.yaml`. Before deploying, review and customize:
 
 - **`clusterName`**: Set to your cluster's name.
 - **Node pool names**: The default values reference `cpu-4` and `gpu`. Update these if your node pools have different names.

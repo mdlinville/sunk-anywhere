@@ -75,7 +75,7 @@ When multiple SUNK clusters report to the same monitoring backend, the `cluster`
 ```bash
 helm install gcm oci://ghcr.io/facebookresearch/charts/gcm \
   --namespace kube-system \
-  -f helm-values/gcm-values.yaml
+  -f helm-values/<provider>/gcm-values.yaml  # gke or eks
 ```
 
 Some providers require a post-install patch to mount NVIDIA libraries at non-standard paths. See your provider's adaptations doc for details.

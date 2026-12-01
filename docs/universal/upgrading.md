@@ -33,11 +33,16 @@ kubectl exec -n tenant-slurm slurm-login-0 -c sshd -- squeue  # wait for empty
 helm repo update coreweave
 
 # Operator
-helm upgrade sunk coreweave/sunk -n sunk -f helm-values/sunk-values.yaml --timeout=5m
+# Replace <provider> with gke, eks, or generic
+helm upgrade sunk coreweave/sunk -n sunk \
+  -f helm-values/base/sunk-values.yaml \
+  -f helm-values/<provider>/sunk-values.yaml \
+  --timeout=5m
 
 # Slurm chart (adjust --set-json as needed for your provider)
 helm upgrade slurm coreweave/slurm -n tenant-slurm \
-  -f helm-values/slurm-values.yaml \
+  -f helm-values/base/slurm-values.yaml \
+  -f helm-values/<provider>/slurm-values.yaml \
   --timeout=5m
 
 # Post-upgrade fixes (gres.conf, tolerations, pod restarts)

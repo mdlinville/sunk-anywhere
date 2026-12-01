@@ -143,7 +143,7 @@ Minimal steps to get OpenLDAP running for evaluation. For full details, see the 
    - Set `LDAP_REMOVE_CONFIG_AFTER_SETUP=false` to prevent the image from deleting seed LDIFs.
 2. Apply: `kubectl apply -f infrastructure/openldap.yaml`
 3. Create the bind secret: `kubectl create secret generic nsscache-ldap-credentials --from-literal=nsscache-ldap-password='readonly' -n tenant-slurm`
-4. Add the `nsscache:` block to `helm-values/slurm-values.yaml` (see skill guide for full config).
+4. Add the `nsscache:` block to `helm-values/<provider>/slurm-values.yaml` (see skill guide for full config).
 5. Run `helm upgrade` and restart the login pod.
 6. Verify with `getent passwd <username>` from within the login pod.
 

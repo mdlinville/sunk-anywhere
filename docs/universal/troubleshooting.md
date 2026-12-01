@@ -627,8 +627,10 @@ kubectl get configmap slurm-slurm-conf -n tenant-slurm -o yaml > gres-backup.yam
 helm get values slurm -n tenant-slurm > slurm-values-backup.yaml
 
 # 3. Preview changes
+# Replace <provider> with gke, eks, or generic
 helm diff upgrade slurm coreweave/slurm \
-  -f helm-values/slurm-values.yaml \
+  -f helm-values/base/slurm-values.yaml \
+  -f helm-values/<provider>/slurm-values.yaml \
   -n tenant-slurm
 ```
 

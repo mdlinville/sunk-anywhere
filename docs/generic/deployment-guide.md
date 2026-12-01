@@ -100,7 +100,7 @@ kubectl wait --for=condition=available deployment/nfs-server \
 
 ## Step 4: Deploy the SUNK Operator
 
-Configure `helm-values/sunk-values.yaml`:
+Configure `helm-values/generic/sunk-values.yaml`, which layers on top of `helm-values/base/sunk-values.yaml`:
 
 - Enable or disable the NVIDIA device plugin based on your setup
 - Adjust resource requests for your node sizes
@@ -109,14 +109,15 @@ Configure `helm-values/sunk-values.yaml`:
 
 ```bash
 helm upgrade --install sunk coreweave/sunk \
-  -f helm-values/sunk-values.yaml -n sunk
+  -f helm-values/base/sunk-values.yaml \
+  -f helm-values/generic/sunk-values.yaml -n sunk
 ```
 
 ---
 
 ## Step 5: Deploy the Slurm Chart
 
-Configure `helm-values/slurm-values.yaml`. Key settings:
+Configure `helm-values/generic/slurm-values.yaml`, which layers on top of `helm-values/base/slurm-values.yaml`. Key settings:
 
 - `global.cks: false`
 - `controller.stateVolume.storageClassName: <your-storage-class>`
@@ -126,7 +127,8 @@ Configure `helm-values/slurm-values.yaml`. Key settings:
 
 ```bash
 helm upgrade --install slurm coreweave/slurm \
-  -f helm-values/slurm-values.yaml \
+  -f helm-values/base/slurm-values.yaml \
+  -f helm-values/generic/slurm-values.yaml \
   -n tenant-slurm
 ```
 
